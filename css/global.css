@@ -1265,3 +1265,12 @@ dialog.lead-dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Product cards contain a title, description, and ingredients beneath the image. */
+.products-page .product-card {
+  grid-row: span 4;
+}
+
+.products-page .product-card-body {
+  grid-row: span 3;
+}
