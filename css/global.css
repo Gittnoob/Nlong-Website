@@ -1377,3 +1377,44 @@ h1, h2, h3, h4, h5, h6, strong, b {
     font-size: 16px;
   }
 }
+
+/* Services uses the same compact content scale as the product catalog. */
+.services-page .page-hero-copy h1 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.services-page .page-hero-copy p {
+  font-size: 1rem;
+}
+
+.services-page .section-head h2,
+.services-page .quote-banner h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.services-page .service-card {
+  display: grid;
+  grid-template-rows: 150px auto 1fr;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.services-page .service-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.services-page .service-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.services-page .service-card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
