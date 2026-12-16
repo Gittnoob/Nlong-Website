@@ -6,7 +6,7 @@
     <title>Venoa Foods | Products</title>
     <meta name="description" content="Browse frozen food products for wholesale grocery, foodservice, and club distribution.">
     <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/global.css?v=compact-layout">
+    <link rel="stylesheet" href="css/global.css?v=weihai-catalog">
     <script type="module" src="js/components.js?v=mobile-review"></script>
     <script type="module" src="js/filters.js?v=sticky-filter-fade"></script>
   </head>
@@ -17,17 +17,24 @@
     <main>
       <section class="section">
         <div class="shell">
-          <div class="filter-bar" data-filter-bar aria-label="Filter products by dietary type">
+          <div class="section-head">
+            <h1>Frozen foods and ingredients</h1>
+            <p>Explore sample sizes below. For retail or foodservice pack options, <a href="contact.html#contact-form">request a quote</a>.</p>
+          </div>
+          <div class="filter-bar" data-filter-bar role="group" aria-label="Filter by product category">
             <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All Products</button>
-            <button class="filter-chip" type="button" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
-            <button class="filter-chip" type="button" data-filter="pescatarian" aria-pressed="false">Pescatarian</button>
-            <button class="filter-chip" type="button" data-filter="vegan" aria-pressed="false">Vegan</button>
+            <button class="filter-chip" type="button" data-filter="tempura" aria-pressed="false">Tempura</button>
+            <button class="filter-chip" type="button" data-filter="breaded" aria-pressed="false">Breaded</button>
+            <button class="filter-chip" type="button" data-filter="cakes" aria-pressed="false">Cakes &amp; Cutlets</button>
+            <button class="filter-chip" type="button" data-filter="snacks" aria-pressed="false">Snacks</button>
+            <button class="filter-chip" type="button" data-filter="meals" aria-pressed="false">Meals &amp; Kits</button>
+            <button class="filter-chip" type="button" data-filter="ingredients" aria-pressed="false">Ingredients</button>
           </div>
 
           <p data-filter-empty role="status" hidden>No products in this category yet.</p>
 
           <div class="product-grid">
-            <article class="product-card" data-product-type="pescatarian" data-product-gallery>
+            <article class="product-card" data-product-type="tempura" data-product-gallery>
               <div class="product-thumb product-gallery">
                 <img class="is-active" src="assets/images/products/veggie-tempura-combo.jpg" alt="Veggie Tempura Combo plated and ready to serve" loading="eager" decoding="async" data-product-slide aria-hidden="false">
                 <img src="assets/images/products/veggie-tempura-combo-tray.jpg" alt="Shrimp and vegetable tempura combo in a plastic container" loading="eager" decoding="async" data-product-slide aria-hidden="true">
@@ -39,9 +46,10 @@
                 <h3>Veggie Tempura Combo</h3>
                 <p>A tempura assortment of shrimp and mixed vegetables.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, onions, pumpkin, carrots, shiitake mushrooms.</p>
+                <p class="sample-weight">Sample size on request</p>
               </div>
             </article>
-            <article class="product-card" data-product-type="pescatarian">
+            <article class="product-card" data-product-type="tempura">
               <div class="product-thumb">
                 <img src="assets/images/products/shrimp-tempura.jpg" alt="Shrimp Tempura plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -49,79 +57,21 @@
                 <h3>Shrimp Tempura</h3>
                 <p>Shrimp in a light, crisp tempura batter.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
+                <p class="sample-weight">Sample size <strong>240 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="vegetarian">
+            <article class="product-card" data-product-type="tempura">
               <div class="product-thumb">
-                <img src="assets/images/products/veggie-tempura-pattie.jpg" alt="Veggie Tempura Pattie plated and ready to serve" loading="lazy" decoding="async">
+                <img src="assets/images/products/veggie-tempura-pattie.jpg" alt="Veggie Tempura Patty plated and ready to serve" loading="lazy" decoding="async">
               </div>
               <div class="product-card-body">
                 <h3>Veggie Tempura Pattie</h3>
                 <p>Mixed vegetable patties in a golden tempura batter.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Onions, carrots.</p>
+                <p class="sample-weight">Sample size on request</p>
               </div>
             </article>
-            <article class="product-card" data-product-type="pescatarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/breaded-shrimp-burger.webp" width="800" height="800" alt="Breaded Shrimp Burger plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Breaded Shrimp Burger</h3>
-                <p>Shrimp patties with a golden breadcrumb coating.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="pescatarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/breaded-squid-cake.webp" width="1600" height="1025" alt="Breaded Squid Cake plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Breaded Squid Cake</h3>
-                <p>Squid cakes with a golden breadcrumb coating.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="pescatarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/breaded-squid-strips.webp" width="1575" height="1296" alt="Breaded Squid Strips plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Breaded Squid Strips</h3>
-                <p>Squid strips coated in crisp breadcrumbs.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="pescatarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/panko-breaded-shrimp.webp" width="1600" height="1597" alt="Panko Breaded Shrimp plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Panko Breaded Shrimp</h3>
-                <p>Shrimp coated in golden, crisp panko breadcrumbs.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="vegetarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/fish-fragrant-eggplant.webp" width="1591" height="1061" alt="Sichuan Style Eggplants plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Sichuan Style Eggplants</h3>
-                <p>Eggplant in a savory Sichuan-style sauce, ready for microwave heating.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Eggplant.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="pescatarian">
-              <div class="product-thumb">
-                <img src="assets/images/products/rattan-pepper-squid-strips.webp" width="1600" height="1335" alt="Sichuan Pepper Squid Strips plated and ready to serve" loading="lazy" decoding="async">
-              </div>
-              <div class="product-card-body">
-                <h3>Sichuan Pepper Squid Strips</h3>
-                <p>Squid strips seasoned with aromatic green Sichuan pepper.</p>
-                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
-              </div>
-            </article>
-            <article class="product-card" data-product-type="vegetarian">
+            <article class="product-card" data-product-type="tempura">
               <div class="product-thumb">
                 <img src="assets/images/products/tempura-sweet-potato.webp" width="1600" height="1499" alt="Tempura Sweet Potato plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -129,9 +79,10 @@
                 <h3>Tempura Sweet Potato</h3>
                 <p>Sweet potato slices in a light, crisp tempura batter.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Sweet potato.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="vegetarian">
+            <article class="product-card" data-product-type="tempura">
               <div class="product-thumb">
                 <img src="assets/images/products/tempura-pumpkin.webp" width="1546" height="1456" alt="Tempura Pumpkin plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -139,9 +90,10 @@
                 <h3>Tempura Pumpkin</h3>
                 <p>Pumpkin slices in a golden tempura batter.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Pumpkin.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="pescatarian">
+            <article class="product-card" data-product-type="tempura">
               <div class="product-thumb">
                 <img src="assets/images/products/tempura-squid-slices.webp" width="1546" height="1232" alt="Tempura Squid Slices plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -149,9 +101,219 @@
                 <h3>Tempura Squid Slices</h3>
                 <p>Squid slices in a light, crisp tempura batter.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
+                <p class="sample-weight">Sample size <strong>400 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="pescatarian">
+            <article class="product-card" data-product-type="tempura">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/tempura-a.webp" alt="Tempura Platter A" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Tempura Platter A</h3>
+                <p>Shrimp and vegetables paired with a savory seafood cake.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, shiitake, pumpkin and seafood cake.</p>
+                <p class="sample-weight">Sample size on request</p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="tempura">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/tempura-b.webp" alt="Tempura Platter B" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Tempura Platter B</h3>
+                <p>A five-part assortment with crisp nori and a scallop and squid cake.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, maitake, eggplant, nori, scallop and squid.</p>
+                <p class="sample-weight">Sample size <strong>252 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="tempura">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/tempura-shrimp-cutlet.webp" alt="Tempura Shrimp Cutlet" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Tempura Shrimp Cutlet</h3>
+                <p>A light batter surrounds a patty made with pieces of shrimp.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp and tempura batter.</p>
+                <p class="sample-weight">Sample size <strong>60 g each</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="breaded">
+              <div class="product-thumb">
+                <img src="assets/images/products/breaded-shrimp-burger.webp" width="800" height="800" alt="Breaded Shrimp Burger plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Breaded Shrimp Burger</h3>
+                <p>Shrimp patties with a golden breadcrumb coating.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
+                <p class="sample-weight">Sample size <strong>400 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="breaded">
+              <div class="product-thumb">
+                <img src="assets/images/products/breaded-squid-cake.webp" width="1600" height="1025" alt="Breaded Squid Cake plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Breaded Squid Cake</h3>
+                <p>Squid cakes with a golden breadcrumb coating.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
+                <p class="sample-weight">Sample size <strong>400 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="breaded">
+              <div class="product-thumb">
+                <img src="assets/images/products/breaded-squid-strips.webp" width="1575" height="1296" alt="Breaded Squid Strips plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Breaded Squid Strips</h3>
+                <p>Squid strips coated in crisp breadcrumbs.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
+                <p class="sample-weight">Sample size <strong>180 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="breaded">
+              <div class="product-thumb">
+                <img src="assets/images/products/panko-breaded-shrimp.webp" width="1600" height="1597" alt="Panko Breaded Shrimp plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Panko Breaded Shrimp</h3>
+                <p>Shrimp coated in golden, crisp panko breadcrumbs.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
+                <p class="sample-weight">Sample size <strong>300 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/shrimp-cakes.webp" alt="Original Shrimp Cakes" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Original Shrimp Cakes</h3>
+                <p>Large pieces of shrimp give these round cakes a firm bite.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp.</p>
+                <p class="sample-weight">Sample size <strong>100 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/water-chestnut-shrimp.webp" alt="Shrimp &amp; Water Chestnut Cakes" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Shrimp &amp; Water Chestnut Cakes</h3>
+                <p>Water chestnuts add crunch and corn brings a touch of sweetness.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, water chestnuts and corn.</p>
+                <p class="sample-weight">Sample size <strong>160 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/vegetable-shrimp.webp" alt="Shrimp &amp; Vegetable Cakes" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Shrimp &amp; Vegetable Cakes</h3>
+                <p>Diced vegetables add color and texture throughout each shrimp cake.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, water chestnuts, corn and carrots.</p>
+                <p class="sample-weight">Sample size <strong>160 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/thai-shrimp-cakes.webp" alt="Thai Shrimp Cakes" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Thai Shrimp Cakes</h3>
+                <p>Four 50 g breaded shrimp cakes with a 20 g pouch of Thai sweet chili sauce.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, breadcrumbs and sweet chili sauce.</p>
+                <p class="sample-weight">Sample size <strong>220 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/salted-yolk-shrimp.webp" alt="Salted Egg Yolk Shrimp Cutlet" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Salted Egg Yolk Shrimp Cutlet</h3>
+                <p>A breaded shrimp cutlet with a soft salted egg yolk center.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp, surimi, egg yolk dressing and breadcrumbs.</p>
+                <p class="sample-weight">Sample size <strong>65 g each</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="cakes">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/nori-squid.webp" alt="Handmade Squid Cakes with Nori" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Handmade Squid Cakes with Nori</h3>
+                <p>Pre-fried squid cakes with a layer of savory seaweed.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid, nori, carrots and onions.</p>
+                <p class="sample-weight">Sample size <strong>1 kg · 50 g each</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="snacks">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/thai-shrimp-rolls.webp" alt="Thai Shrimp Spring Rolls" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Thai Shrimp Spring Rolls</h3>
+                <p>Thin spring roll wrappers give each shrimp a crisp shell.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp and spring roll pastry.</p>
+                <p class="sample-weight">Sample size on request</p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="snacks">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/coconut-shrimp.webp" alt="Coconut Shrimp" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Coconut Shrimp</h3>
+                <p>Tail-on shrimp with a light coconut coating.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Shrimp and shredded coconut.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="snacks">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/stuffed-eggplant.webp" alt="Stuffed Eggplant" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Stuffed Eggplant</h3>
+                <p>Eggplant slices sandwich a sweet red bean or savory minced meat filling.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Eggplant with red bean paste or minced meat.</p>
+                <p class="sample-weight">Sample size <strong>Red bean 500 g per box · Meat 35 g each</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="snacks">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/squid-karaage.webp" alt="Squid Tentacle Karaage" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Squid Tentacle Karaage</h3>
+                <p>Lightly coated squid tentacles with crisp edges and a springy bite.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid tentacles.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="meals">
+              <div class="product-thumb">
+                <img src="assets/images/products/fish-fragrant-eggplant.webp" width="1591" height="1061" alt="Sichuan Style Eggplants plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Sichuan Style Eggplants</h3>
+                <p>Eggplant in a savory Sichuan-style sauce, ready for microwave heating.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Eggplant.</p>
+                <p class="sample-weight">Sample size <strong>330 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="meals">
+              <div class="product-thumb">
+                <img src="assets/images/products/rattan-pepper-squid-strips.webp" width="1600" height="1335" alt="Sichuan Pepper Squid Strips plated and ready to serve" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Sichuan Pepper Squid Strips</h3>
+                <p>Squid strips seasoned with aromatic green Sichuan pepper.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="meals">
               <div class="product-thumb">
                 <img src="assets/images/products/pickled-cabbage-fish-fillet.webp" width="800" height="800" alt="Pickled Cabbage Fish Fillet plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -159,9 +321,10 @@
                 <h3>Pickled Cabbage Fish Fillet</h3>
                 <p>A ready-to-cook meal kit with basa fillets and pickled vegetable sauce.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Basa fillets, pickled vegetable sauce.</p>
+                <p class="sample-weight">Sample size <strong>615 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="meal-kit">
+            <article class="product-card" data-product-type="meals">
               <div class="product-thumb">
                 <img src="assets/images/products/seafood-mao-xue-wang.webp" width="1121" height="986" alt="Chinese Seafood Boil plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -169,9 +332,10 @@
                 <h3>Chinese Seafood Boil</h3>
                 <p>A Chinese-style seafood boil kit with vegetables and a spicy mala sauce.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Seafood, vegetables, spicy sauce.</p>
+                <p class="sample-weight">Sample size <strong>750 g</strong></p>
               </div>
             </article>
-            <article class="product-card" data-product-type="pescatarian">
+            <article class="product-card" data-product-type="meals">
               <div class="product-thumb">
                 <img src="assets/images/products/korean-spicy-squid.webp" width="1600" height="1067" alt="Korean Spicy Squid plated and ready to serve" loading="lazy" decoding="async">
               </div>
@@ -179,6 +343,73 @@
                 <h3>Korean Spicy Squid</h3>
                 <p>A ready-to-cook squid and spicy sauce kit for Korean-style stir-fries.</p>
                 <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid, spicy sauce.</p>
+                <p class="sample-weight">Sample size <strong>325 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/whole-bullfrog.webp" alt="Whole Frozen Bullfrog" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Whole Frozen Bullfrog</h3>
+                <p>Cleaned, skinned and quick-frozen whole for portioning in the kitchen.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Bullfrog.</p>
+                <p class="sample-weight">Sample size <strong>2.5 kg</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/bullfrog-pieces.webp" alt="Frozen Bullfrog Pieces" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Frozen Bullfrog Pieces</h3>
+                <p>Cleaned and cut into pieces before freezing to reduce kitchen prep.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Bullfrog.</p>
+                <p class="sample-weight">Sample size <strong>1 kg</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/eggplant-chunks.webp" alt="Pre-Fried Eggplant Chunks" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Pre-Fried Eggplant Chunks</h3>
+                <p>Pre-cut and pre-fried for braised dishes and sauced sides.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Eggplant.</p>
+                <p class="sample-weight">Sample size <strong>1 kg</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/eggplant-strips.webp" alt="Pre-Fried Eggplant Strips" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Pre-Fried Eggplant Strips</h3>
+                <p>Long strips prepared for stir-fries and garlic sauce dishes.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Eggplant.</p>
+                <p class="sample-weight">Sample size <strong>1 kg</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/basa-slices.webp" alt="Basa Fillet Slices" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Basa Fillet Slices</h3>
+                <p>Boneless slices for soups and pickled mustard green fish dishes.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Basa fillet.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
+              </div>
+            </article>
+            <article class="product-card" data-product-type="ingredients">
+              <div class="product-thumb">
+                <img src="assets/images/catalog/scored-squid.webp" alt="Frozen Scored Squid" loading="lazy" decoding="async">
+              </div>
+              <div class="product-card-body">
+                <h3>Frozen Scored Squid</h3>
+                <p>A crosshatch cut lets the pieces curl as they cook.</p>
+                <p class="product-ingredients"><strong>Main Ingredients:</strong> Squid.</p>
+                <p class="sample-weight">Sample size <strong>200 g</strong></p>
               </div>
             </article>
           </div>

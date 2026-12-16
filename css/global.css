@@ -1418,3 +1418,75 @@ h1, h2, h3, h4, h5, h6, strong, b {
   font-size: 1rem;
   line-height: 1.7;
 }
+
+/* Catalog sample sizes and production photography */
+.products-page .filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-radius: 1.5rem;
+}
+
+.products-page .filter-chip {
+  flex: 0 0 auto;
+}
+
+.product-card .sample-weight {
+  align-self: end;
+  margin: .8rem 0 0;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(36, 17, 15, .12);
+  font-size: .875rem;
+}
+
+.sample-weight strong {
+  margin-left: .25rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+}
+
+.product-thumb img[src$="tempura-b.webp"] {
+  object-fit: contain;
+  background: white;
+}
+
+.catalog-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.factory-profile {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.factory-figures {
+  margin: 1rem 0 2rem;
+}
+
+.factory-figures div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid rgba(36, 17, 15, .14);
+}
+
+.factory-figures dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-coral);
+}
+
+.development {
+  align-items: center;
+}
+
+.development .mission-card h2,
+.factory-profile .mission-card h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
