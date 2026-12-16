@@ -5,7 +5,7 @@ const NAV_TEMPLATE = `
   <header class="site-nav" data-nav-root>
     <div class="shell site-nav-bar">
       <a class="site-mark" href="index.html" aria-label="Nlong Foods home">
-        <img src="assets/logos/nlong-dragon.png" alt="Nlong Foods logo">
+        <img src="assets/logos/nlong-dragon.png?v=2" alt="Nlong Foods logo">
         <span class="site-mark-copy">
           <strong>Nlong Foods</strong>
         </span>
