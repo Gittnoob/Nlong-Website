@@ -1,4 +1,3 @@
-const FORM_ENDPOINT = "https://formspree.io/f/xovdjbqr";
 const PRODUCT_HOVER_DELAY_MS = 1500;
 
 const NAV_TEMPLATE = `
@@ -20,8 +19,7 @@ const NAV_TEMPLATE = `
         <a href="products.html">Product</a>
         <a href="services.html">Services</a>
         <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a class="btn btn-primary nav-action" href="contact.html#contact-form">Request Sample</a>
+        <a class="btn btn-primary nav-action" href="contact.html">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -37,7 +35,7 @@ const FOOTER_TEMPLATE = `
         </section>
         <section>
           <h4>Sitemap</h4>
-          <p><a href="index.html">Home</a><br><a href="products.html">Product</a><br><a href="services.html">Services</a><br><a href="about.html">About Us</a><br><a href="contact.html">Contact</a></p>
+          <p><a href="index.html">Home</a><br><a href="products.html">Product</a><br><a href="services.html">Services</a><br><a href="about.html">About Us</a><br><a href="contact.html">Contact Us</a></p>
         </section>
         <section>
           <h4>US Office</h4>
@@ -53,38 +51,12 @@ const FOOTER_TEMPLATE = `
   </footer>
 `;
 
-const MODAL_TEMPLATE = `
-  <dialog class="lead-dialog" aria-labelledby="lead-modal-title" data-lead-dialog>
-    <div class="dialog-card">
-      <div class="dialog-head">
-        <div>
-          <p class="eyebrow">Lead Intake</p>
-          <h2 id="lead-modal-title">Request a sample or catalog</h2>
-        </div>
-        <button class="dialog-close" type="button" aria-label="Close dialog" data-close-modal>×</button>
-      </div>
-      <p>Route your inquiry to the right team in one step. Use the contact form for custom projects, price discovery, or sample box requests.</p>
-      <ul class="dialog-list">
-        <li>Sample box requests for category review</li>
-        <li>Wholesale line sheets and catalog distribution</li>
-        <li>Private label and R&D project intake</li>
-      </ul>
-      <div class="dialog-actions">
-        <a class="btn btn-primary" href="contact.html">Open contact form</a>
-        <a class="btn btn-secondary" href="products.html">Browse products</a>
-      </div>
-    </div>
-  </dialog>
-`;
-
 function mountSharedUi() {
   const navMount = document.querySelector("[data-site-nav]");
   const footerMount = document.querySelector("[data-site-footer]");
-  const modalMount = document.querySelector("[data-lead-modal]");
 
   if (navMount) navMount.innerHTML = NAV_TEMPLATE;
   if (footerMount) footerMount.innerHTML = FOOTER_TEMPLATE;
-  if (modalMount) modalMount.innerHTML = MODAL_TEMPLATE;
 }
 
 function initNav() {
@@ -126,104 +98,36 @@ function initNav() {
   window.addEventListener("scroll", syncSolid, { passive: true });
 }
 
-function initModal() {
-  const dialog = document.querySelector("[data-lead-dialog]");
-  if (!dialog) return;
-
-  const openers = document.querySelectorAll("[data-open-modal]");
-  const closers = dialog.querySelectorAll("[data-close-modal]");
-  const focusableSelector = "a[href], button:not([disabled]), textarea, input, select";
-  let lastFocused = null;
-
-  const trapFocus = (event) => {
-    if (event.key !== "Tab") return;
-    const focusable = [...dialog.querySelectorAll(focusableSelector)];
-    if (focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
-
-  const openDialog = () => {
-    lastFocused = document.activeElement;
-    if (!dialog.open) dialog.showModal();
-    const firstTarget = dialog.querySelector("[data-close-modal]");
-    if (firstTarget) firstTarget.focus();
-  };
-
-  const closeDialog = () => {
-    dialog.close();
-    if (lastFocused instanceof HTMLElement) lastFocused.focus();
-  };
-
-  openers.forEach((button) => button.addEventListener("click", openDialog));
-  closers.forEach((button) => button.addEventListener("click", closeDialog));
-
-  dialog.addEventListener("click", (event) => {
-    const rect = dialog.getBoundingClientRect();
-    const clickedInDialog =
-      rect.top <= event.clientY &&
-      event.clientY <= rect.top + rect.height &&
-      rect.left <= event.clientX &&
-      event.clientX <= rect.left + rect.width;
-
-    if (!clickedInDialog) closeDialog();
-  });
-
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeDialog();
-      return;
-    }
-    trapFocus(event);
-  });
-}
-
 function initContactForm() {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
 
-  const inquiryType = form.querySelector("#inquiryType");
-  const detailsField = form.querySelector("[data-project-details]");
+  const topic = form.querySelector("#inquiryType");
   const status = form.querySelector("[data-form-status]");
+  const submit = form.querySelector("button[type=submit]");
+  const requested = new URLSearchParams(location.search).get("topic");
+  if ([...topic.options].some(option => option.value === requested)) {
+    topic.value = requested;
+  }
 
-  const syncDetailsField = () => {
-    const shouldShow = inquiryType.value === "custom-quote";
-    detailsField.hidden = !shouldShow;
-    const textarea = detailsField.querySelector("textarea");
-    textarea.required = shouldShow;
-  };
-
-  inquiryType.addEventListener("change", syncDetailsField);
-  syncDetailsField();
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    status.textContent = "Sending inquiry...";
-
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = "Sending your message…";
     try {
-      const formData = new FormData(form);
-      const response = await fetch(FORM_ENDPOINT, {
+      const response = await fetch(form.action, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: formData,
+        body: new FormData(form),
       });
-
-      if (!response.ok) throw new Error("Request failed");
-
+      if (!response.ok) throw new Error("Submission failed");
       form.reset();
-      syncDetailsField();
-      status.textContent = "Inquiry submitted. The Nlong Foods sales team will follow up shortly.";
-    } catch (error) {
-      status.textContent = "Submission could not be completed. Email sales@venoafoods.com to route the lead manually.";
+      status.textContent = "Thanks for contacting Nlong Foods. We’ll reply by email.";
+    } catch {
+      status.textContent = "We couldn’t send your message. Please try again or email sales@venoafoods.com.";
+    } finally {
+      submit.disabled = false;
     }
   });
 }
@@ -291,7 +195,6 @@ function initProductGalleries() {
 document.addEventListener("DOMContentLoaded", () => {
   mountSharedUi();
   initNav();
-  initModal();
   initContactForm();
   initProductGalleries();
 });
