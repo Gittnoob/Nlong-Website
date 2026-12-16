@@ -1,0 +1,108 @@
+:root {
+  --nav-height: clamp(96px, 10svh, 116px);
+}
+
+.site-nav .shell {
+  width: calc(100vw - 8em);
+}
+
+.site-nav {
+  font-size: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-white);
+  transition: background-color 180ms ease, box-shadow 180ms ease, backdrop-filter 180ms ease;
+}
+
+.site-nav.is-solid {
+  background: rgba(242, 239, 235, 0.94);
+  box-shadow: 0 12px 30px rgba(36, 17, 15, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.site-nav-bar {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3em;
+}
+
+.nav-action {
+  min-height: 44px;
+  padding: 12px 20px;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.site-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-family: "Signika", sans-serif;
+  font-weight: 600;
+}
+
+.site-mark img {
+  width: clamp(58px, 6.5svh, 72px);
+  height: auto;
+  max-height: calc(var(--nav-height) - 24px);
+  object-fit: contain;
+}
+
+.site-mark-copy strong {
+  display: block;
+  font-size: 1.65em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.6em, 2.3vw, 2.6em);
+  font-family: "Signika", sans-serif;
+  margin-left: auto;
+}
+
+.nav-links a {
+  font-size: clamp(1.15em, 1.1vw, 1.35em);
+  font-weight: 600;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--color-coral);
+}
+
+.nav-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 35, 29, 0.12);
+  background: rgba(242, 239, 235, 0.75);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--color-ink);
+}
+
+@media (max-width: 1180px) {
+  .site-nav .shell { width: calc(100% - 2em); }
+  .site-nav-bar { height: auto; min-height: var(--nav-height); flex-wrap: wrap; gap: 0.5em 1em; padding: 0.75em 0; align-items: center; }
+  .nav-toggle { display: block; flex-shrink: 0; }
+  .nav-links { display: none; flex-basis: 100%; margin: 0; padding: 0.5em 0; gap: 0.25em; align-items: stretch; flex-direction: column; }
+  .site-nav.is-open .nav-links { display: flex; }
+  .nav-links a { min-height: 44px; padding: 10px 15px; }
+}
+
+@media (max-width: 760px) {
+  :root { --nav-height: 80px; }
+  .site-mark img { width: 48px; }
+  .site-mark-copy strong { font-size: 1.35em; }
+}

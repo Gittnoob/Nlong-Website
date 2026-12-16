@@ -4,10 +4,10 @@ const PRODUCT_HOVER_DELAY_MS = 1500;
 const NAV_TEMPLATE = `
   <header class="site-nav" data-nav-root>
     <div class="shell site-nav-bar">
-      <a class="site-mark" href="index.html" aria-label="Venoa Foods home">
-        <img src="assets/logos/venoa-logo.png" alt="Venoa Foods logo">
+      <a class="site-mark" href="index.html" aria-label="Nlong Foods home">
+        <img src="assets/logos/nlong-dragon.png" alt="Nlong Foods logo">
         <span class="site-mark-copy">
-          <strong>Venoa Foods</strong>
+          <strong>Nlong Foods</strong>
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" data-nav-toggle>
@@ -32,7 +32,7 @@ const FOOTER_TEMPLATE = `
     <div class="shell">
       <div class="footer-grid">
         <section>
-          <h3>Venoa Foods</h3>
+          <h3>Nlong Foods</h3>
           <p>Premium frozen Asian foods for retail, restaurant, and wholesale programs.</p>
         </section>
         <section>
@@ -48,7 +48,7 @@ const FOOTER_TEMPLATE = `
           <p>Export manufacturing operations across Asia<br>HACCP managed lines and private-label programs<br><a href="privacy.html">Privacy Policy</a></p>
         </section>
       </div>
-      <div class="footer-bottom">© 2026 Venoa Foods. Built for wholesale growth in the United States.</div>
+      <div class="footer-bottom">© 2026 Nlong Foods. Built for wholesale growth in the United States.</div>
     </div>
   </footer>
 `;
@@ -221,7 +221,7 @@ function initContactForm() {
 
       form.reset();
       syncDetailsField();
-      status.textContent = "Inquiry submitted. The Venoa sales team will follow up shortly.";
+      status.textContent = "Inquiry submitted. The Nlong Foods sales team will follow up shortly.";
     } catch (error) {
       status.textContent = "Submission could not be completed. Email sales@venoafoods.com to route the lead manually.";
     }

@@ -16,7 +16,6 @@
   --radius-md: 18px;
   --radius-sm: 14px;
   --shell-width: min(1080px, calc(100vw - 3rem));
-  --nav-height: clamp(96px, 10svh, 116px);
 }
 
 *,
@@ -56,10 +55,6 @@ textarea {
 .shell {
   width: var(--shell-width);
   margin: 0 auto;
-}
-
-.site-nav .shell {
-  width: calc(100vw - 8rem);
 }
 
 .section {
@@ -146,91 +141,6 @@ textarea {
   background: rgba(242, 239, 235, 0.8);
   color: var(--color-ink);
   border: 1px solid rgba(16, 35, 29, 0.12);
-}
-
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--color-white);
-  transition: background-color 180ms ease, box-shadow 180ms ease, backdrop-filter 180ms ease;
-}
-
-.site-nav.is-solid {
-  background: rgba(242, 239, 235, 0.94);
-  box-shadow: 0 12px 30px rgba(36, 17, 15, 0.08);
-  backdrop-filter: blur(16px);
-}
-
-.site-nav-bar {
-  height: var(--nav-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-}
-
-.nav-action {
-  min-height: 52px;
-  padding: 0.78rem 1.35rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.site-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.3rem;
-  font-family: "Signika", sans-serif;
-  font-weight: 600;
-}
-
-.site-mark img {
-  width: clamp(110px, 7vw, 132px);
-  height: auto;
-  max-height: calc(var(--nav-height) - 24px);
-  object-fit: contain;
-}
-
-.site-mark-copy strong {
-  display: block;
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.6rem, 2.3vw, 2.6rem);
-  font-family: "Signika", sans-serif;
-  margin-left: auto;
-}
-
-.nav-links a {
-  font-size: clamp(1.15rem, 1.1vw, 1.35rem);
-  font-weight: 600;
-}
-
-.nav-links a[aria-current="page"] {
-  color: var(--color-coral);
-}
-
-.nav-toggle {
-  display: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(16, 35, 29, 0.12);
-  background: rgba(242, 239, 235, 0.75);
-}
-
-.nav-toggle span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  margin: 4px auto;
-  background: var(--color-ink);
 }
 
 .hero {
@@ -1122,45 +1032,8 @@ dialog.lead-dialog::backdrop {
 }
 
 @media (max-width: 760px) {
-  :root {
-    --nav-height: 104px;
-  }
-
   .section {
     padding: 4rem 0;
-  }
-
-  .site-nav-bar {
-    flex-wrap: wrap;
-    padding: 0.75rem 0;
-  }
-
-  .site-nav .shell {
-    width: calc(100vw - 2rem);
-  }
-
-  .site-mark img {
-    width: 118px;
-  }
-
-  .site-mark-copy strong {
-    font-size: 1.25rem;
-  }
-
-  .nav-toggle {
-    display: inline-block;
-  }
-
-  .nav-links {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem 0 0.4rem;
-  }
-
-  .site-nav.is-open .nav-links {
-    display: flex;
   }
 
   .hero-copy,
@@ -1190,7 +1063,6 @@ dialog.lead-dialog::backdrop {
   }
 
   .quote-banner,
-  .site-nav-bar,
   .dialog-head {
     align-items: stretch;
   }
@@ -1227,22 +1099,7 @@ dialog.lead-dialog::backdrop {
   }
 }
 
-@media (max-width: 1180px) {
-  .site-nav .shell { width: calc(100% - 2rem); }
-  .site-nav-bar { height: auto; min-height: var(--nav-height); flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.75rem 0; align-items: center; }
-  .site-mark { gap: 0.75rem; }
-  .site-mark-copy { display: none; }
-  .nav-toggle { display: block; flex-shrink: 0; }
-  .nav-links { display: none; flex-basis: 100%; margin: 0; padding: 0.5rem 0; gap: 0.25rem; align-items: stretch; flex-direction: column; }
-  .site-nav.is-open .nav-links { display: flex; }
-  .nav-links a { min-height: 44px; padding: 0.65rem 1rem; }
-}
-
 @media (max-width: 760px) {
-  :root { --nav-height: 80px; }
-  .site-nav-bar { height: auto; min-height: var(--nav-height); align-items: center; gap: 0.5rem 1rem; }
-  .site-mark img { width: 92px; }
-  .nav-links { align-items: stretch; gap: 0.25rem; }
   .hero-frame { min-height: 0; padding: 1rem 1rem 1.5rem; }
   .hero-mobile-heading { display: block; margin: 0 0 1rem; font-family: "Signika", sans-serif; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
   .hero-image { height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
@@ -1319,8 +1176,7 @@ h1, h2, h3, h4, h5, h6, strong, b {
   padding: 0.65rem 1rem;
 }
 
-.btn,
-.nav-action {
+.btn {
   min-height: 44px;
 }
 
