@@ -1462,31 +1462,75 @@ h1, h2, h3, h4, h5, h6, strong, b {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
+.factory-profile .about-grid {
+  align-items: center;
+}
+
+.factory-profile h2 {
+  margin-top: 0;
+}
+
+.factory-profile p {
+  color: var(--color-slate);
+  line-height: 1.7;
+}
+
 .factory-figures {
-  margin: 1rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 1.5rem;
+  background: var(--color-mint);
+  border-radius: var(--radius-lg);
 }
 
 .factory-figures div {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
-  padding: .85rem 0;
-  border-bottom: 1px solid rgba(36, 17, 15, .14);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .35rem;
 }
 
 .factory-figures dd {
   margin: 0;
-  font-weight: 600;
+  font: 600 clamp(1.1rem, 1.6vw, 1.5rem)/1.25 "Signika", sans-serif;
   color: var(--color-coral);
+}
+
+.company-history {
+  padding-top: 0;
+}
+
+@media (min-width: 761px) {
+  .company-history .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .company-history .timeline-card {
+    margin: 0;
+  }
+
+  .company-history .timeline::before,
+  .company-history .timeline-card::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .factory-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1rem;
+    gap: 1.25rem .75rem;
+    font-size: .9rem;
+  }
 }
 
 .development {
   align-items: center;
 }
 
-.development .mission-card h2,
-.factory-profile .mission-card h2 {
+.development .mission-card h2 {
   margin-top: 0;
   font-size: 1.35rem;
 }

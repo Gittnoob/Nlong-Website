@@ -19,7 +19,7 @@ const NAV_TEMPLATE = `
       <nav class="nav-links" id="site-nav-links" aria-label="Primary">
         <a href="products.html">Product</a>
         <a href="services.html">Services</a>
-        <a href="about.html">Our Story</a>
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a class="btn btn-primary nav-action" href="contact.html#contact-form">Request Sample</a>
       </nav>
@@ -37,7 +37,7 @@ const FOOTER_TEMPLATE = `
         </section>
         <section>
           <h4>Sitemap</h4>
-          <p><a href="index.html">Home</a><br><a href="products.html">Product</a><br><a href="services.html">Services</a><br><a href="about.html">Our Story</a><br><a href="contact.html">Contact</a></p>
+          <p><a href="index.html">Home</a><br><a href="products.html">Product</a><br><a href="services.html">Services</a><br><a href="about.html">About Us</a><br><a href="contact.html">Contact</a></p>
         </section>
         <section>
           <h4>US Office</h4>
