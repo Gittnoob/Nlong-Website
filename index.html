@@ -6,9 +6,10 @@
     <title>Nlong Foods | Premium Asian Frozen Foods</title>
     <meta name="description" content="Nlong Foods delivers premium Asian frozen foods for US wholesale buyers, retail category managers, and large distributors.">
     <link rel="icon" href="assets/logos/nlong-dragon.png" type="image/png">
-    <link rel="stylesheet" href="css/home.css?v=nlong-1">
+    <link rel="stylesheet" href="css/home.css?v=partners-2">
     <link rel="stylesheet" href="css/navigation.css?v=nlong-1">
     <script type="module" src="js/components.js?v=nlong-1"></script>
+    <script type="module" src="js/partners.js?v=2"></script>
   </head>
   <body data-page="index">
     <div data-site-nav></div>
@@ -45,12 +46,8 @@
             <div class="partner-logo partner-logo-jd"><img src="assets/logos/jd-logo.jpg" alt="JD"></div>
             <div class="partner-logo partner-logo-xibei"><img src="assets/logos/xibei-logo.jpg" alt="Xibei"></div>
           </div>
-          <details class="partner-directory">
-            <summary>
-              <span class="partners-more">View all 27 partners</span>
-              <span class="partners-less">Show fewer partners</span>
-            </summary>
-            <ul aria-label="Additional retail and restaurant partners">
+          <section class="partner-directory" aria-label="Additional partners" aria-roledescription="carousel">
+            <ul id="partner-track" tabindex="0" aria-label="Additional retail and restaurant partners">
               <li>
                 <img src="assets/logos/partners/lawson.png" alt="" width="106" height="106" loading="lazy">
                 Lawson
@@ -128,7 +125,12 @@
                 Yang Ming Yu
               </li>
             </ul>
-          </details>
+            <div class="partner-controls" hidden>
+              <button type="button" aria-label="Previous partners" aria-controls="partner-track"></button>
+              <span aria-live="polite" aria-atomic="true"></span>
+              <button type="button" aria-label="Next partners" aria-controls="partner-track"></button>
+            </div>
+          </section>
         </div>
       </section>
 
