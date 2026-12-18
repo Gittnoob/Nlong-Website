@@ -1449,3 +1449,23 @@ h1, h2, h3, h4, h5, h6, strong, b {
   font-size: 1.35rem;
 }
 
+
+/* Transparent product photos from the print catalog. */
+.product-thumb.cutout { background: #fffbf5; }
+.product-thumb.cutout img { object-fit: contain; padding: 3%; }
+.product-thumb.cutout img:is([src$="/shrimp-cakes.webp"], [src$="/vegetable-shrimp.webp"],
+  [src$="/bullfrog-pieces.webp"], [src$="/scored-squid.webp"], [src$="/red-bean-eggplant.webp"]) {
+  object-fit: cover;
+  padding: 0;
+  object-position: center 65%;
+}
+.product-thumb.cutout img[src$="/shrimp-tempura.webp"] {
+  padding: 0;
+  transform: scale(1.22);
+}
+.cutout .product-image-arrow {
+  background: rgba(255, 255, 255, .8);
+  color: var(--color-ink);
+  text-shadow: none;
+}
+.cutout .product-image-arrow:hover { background: white; }

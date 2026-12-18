@@ -302,5 +302,9 @@ export default {
   "Frozen Scored Squid": "速冻鱿鱼花",
   "A crosshatch cut lets the pieces curl as they cook.": "鱿鱼表面切出交叉花纹，加热后自然卷曲。",
   ".": "。",
-  "Language": "语言"
+  "Language": "语言",
+  "Meat-stuffed eggplant": "肉末茄盒",
+  "Red bean stuffed eggplant": "豆沙茄盒",
+  "Previous eggplant photo": "上一张茄盒照片",
+  "Next eggplant photo": "下一张茄盒照片"
 };

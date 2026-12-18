@@ -1,4 +1,4 @@
-import { initLanguage, setMessage } from "./language.js?v=1";
+import { initLanguage, setMessage } from "./language.js?v=2";
 
 const PRODUCT_HOVER_DELAY_MS = 1500;
 

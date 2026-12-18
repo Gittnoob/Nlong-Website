@@ -1,4 +1,4 @@
-import chinese from "./zh.js?v=1";
+import chinese from "./zh.js?v=2";
 
 const storageKey = "nlong.language";
 let current = "en";
