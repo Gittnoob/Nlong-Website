@@ -1,3 +1,5 @@
+import { initLanguage, setMessage } from "./language.js?v=1";
+
 const PRODUCT_HOVER_DELAY_MS = 1500;
 
 const NAV_TEMPLATE = `
@@ -9,6 +11,11 @@ const NAV_TEMPLATE = `
           <strong>Nlong Foods</strong>
         </span>
       </a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" lang="zh-Hans" data-language="zh">中文</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" data-language="en">English</button>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" data-nav-toggle>
         <span></span>
         <span></span>
@@ -114,7 +121,7 @@ function initContactForm() {
     event.preventDefault();
     if (submit.disabled) return;
     submit.disabled = true;
-    status.textContent = "Sending your message…";
+    setMessage(status, "Sending your message…");
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -123,9 +130,9 @@ function initContactForm() {
       });
       if (!response.ok) throw new Error("Submission failed");
       form.reset();
-      status.textContent = "Thanks for contacting Nlong Foods. We’ll reply by email.";
+      setMessage(status, "Thanks for contacting Nlong Foods. We’ll reply by email.");
     } catch {
-      status.textContent = "We couldn’t send your message. Please try again or email sales@venoafoods.com.";
+      setMessage(status, "We couldn’t send your message. Please try again or email sales@venoafoods.com.");
     } finally {
       submit.disabled = false;
     }
@@ -194,7 +201,9 @@ function initProductGalleries() {
 
 document.addEventListener("DOMContentLoaded", () => {
   mountSharedUi();
+  initLanguage();
   initNav();
   initContactForm();
   initProductGalleries();
 });
+

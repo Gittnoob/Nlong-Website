@@ -24,7 +24,11 @@ function initProductFilters() {
   };
 
   buttons.forEach((button) => {
-    button.addEventListener("click", () => applyFilter(button.dataset.filter));
+    button.addEventListener("click", () => {
+      const pinned = filterBar.getBoundingClientRect().top <= 1;
+      applyFilter(button.dataset.filter);
+      if (pinned) filterBar.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   });
 
   applyFilter("all");
@@ -63,3 +67,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initProductFilters();
   initProductScrollFade();
 });
+

@@ -592,8 +592,8 @@ textarea {
 
 .product-card {
   display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   row-gap: 0;
   overflow: hidden;
 }
@@ -604,6 +604,7 @@ textarea {
 
 .product-thumb {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
 }
@@ -688,10 +689,32 @@ textarea {
 
 .product-card-body {
   display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
   row-gap: 0;
   padding: 1.25rem;
+}
+
+/* Align photo, title, description, ingredients and sample size across each row. */
+@supports (grid-template-rows: subgrid) {
+  .product-card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+  .product-card-body {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+.product-card-body h3 {
+  margin: 0 0 .45rem;
+  line-height: 1.35;
+}
+
+.product-card-body > p:first-of-type {
+  margin: 0 0 .65rem;
+  line-height: 1.55;
 }
 
 .product-card .product-ingredients {
@@ -1035,9 +1058,12 @@ dialog.lead-dialog::backdrop {
 }
 
 @media (min-width: 1600px) {
-  .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  .products-page main .shell { width: min(1400px, 92%); }
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1080px) {
@@ -1133,7 +1159,7 @@ dialog.lead-dialog::backdrop {
   .hero-mobile-heading { display: block; margin: 0 0 1rem; font-family: "Signika", sans-serif; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
   .hero-image { height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
   .hero-product-link { position: static; display: inline-flex; min-height: 44px; align-items: center; margin-top: 0.75rem; font-size: 1.2rem; }
-  .products-page .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding: 0.5rem; border-radius: 18px; }
+  .products-page .filter-bar { gap: .5rem; padding: .5rem; }
   .filter-chip { padding: 0.65rem 0.4rem; min-height: 44px; font-size: 0.9375rem; }
   .contact-form-shell, .mission-card, .facility-showcase-copy, .quote-banner { padding: 1.25rem; }
   .field input, .field select, .field textarea { font-size: 1rem; }
@@ -1150,15 +1176,6 @@ dialog.lead-dialog::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-/* Product cards contain a title, description, and ingredients beneath the image. */
-.products-page .product-card {
-  grid-row: span 4;
-}
-
-.products-page .product-card-body {
-  grid-row: span 3;
 }
 
 /* Compact site scale with more separation between content blocks. */
@@ -1318,12 +1335,18 @@ h1, h2, h3, h4, h5, h6, strong, b {
   border-radius: 1.5rem;
 }
 
+.products-page .section-head a {
+  color: var(--color-deep);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .products-page .filter-chip {
   flex: 0 0 auto;
 }
 
 .product-card .sample-weight {
-  align-self: end;
+  align-self: stretch;
   margin: .8rem 0 0;
   padding-top: .75rem;
   border-top: 1px solid rgba(36, 17, 15, .12);
@@ -1425,3 +1448,4 @@ h1, h2, h3, h4, h5, h6, strong, b {
   margin-top: 0;
   font-size: 1.35rem;
 }
+

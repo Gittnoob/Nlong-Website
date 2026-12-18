@@ -106,3 +106,85 @@
   .site-mark img { width: 48px; }
   .site-mark-copy strong { font-size: 1.35em; }
 }
+
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  color: var(--color-slate);
+  white-space: nowrap;
+  order: 1;
+}
+.language-switch button {
+  min-height: 44px;
+  padding: 0 .3em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+}
+.language-switch button[aria-pressed="true"] {
+  color: var(--color-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.language-switch button:hover { color: var(--color-deep); }
+
+@media (max-width: 1180px) {
+  .language-switch { order: 0; margin-left: auto; }
+}
+@media (max-width: 460px) {
+  .site-nav-bar { column-gap: .45em; }
+  .site-mark { gap: .4em; }
+  .site-mark img { width: 40px; }
+  .site-mark-copy strong { font-size: 1.1em; }
+  .language-switch { gap: 0; }
+  .language-switch button { padding: 0 .2em; font-size: 13px; }
+  .nav-toggle { width: 44px; height: 44px; }
+}
+@media (max-width: 350px) {
+  .site-mark-copy { display: none; }
+}
+
+html:lang(zh) body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html:lang(zh) :is(h1, h2, h3, .site-mark, .nav-links) {
+  font-family: inherit;
+  line-height: 1.4;
+}
+html:lang(zh) .sample-weight strong {
+  font-family: "Times New Roman", "Songti SC", SimSun, serif;
+}
+@media (min-width: 761px) {
+  html:lang(zh) .hero-frame {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 2rem;
+    padding: 3vw 5.7vw;
+    min-height: 0;
+  }
+  html:lang(zh) .hero-mobile-heading {
+    display: block;
+    align-self: end;
+    font-size: clamp(2.3rem, 4.8vw, 5.5rem);
+    margin: 0;
+    text-wrap: balance;
+  }
+  html:lang(zh) .hero-frame picture {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  html:lang(zh) .hero-image {
+    height: clamp(390px, 68svh, 780px);
+    border-radius: 28px;
+  }
+  html:lang(zh) .hero-product-link {
+    position: static;
+    align-self: start;
+    justify-self: start;
+  }
+}
